@@ -18,6 +18,34 @@ The long-term research objective is a compact, resource-aware scientific intelli
 
 No model can be guaranteed to possess complete physical truth. The engineering objective is to make claims traceable, assumptions explicit, constraints testable, uncertainty measurable, and experimental validation independent.
 
+1.1 Vision, mission and inclusive participation
+
+Vision
+
+An inclusive African scientific and technological ecosystem in which people, regardless of gender, background or location, can access, contribute to and benefit from responsible artificial intelligence, scientific discovery and digital innovation.
+
+Mission
+
+To develop accessible, offline-first African AI research technologies that strengthen local scientific capacity, preserve and advance African knowledge, support responsible innovation, and expand opportunities for women and girls in artificial intelligence, computing, cybersecurity, scientific research and engineering.
+
+Our commitments
+
+DukeAI Nexus will work towards:
+
+Making AI and scientific computing education more accessible to African communities, including underserved and rural communities.
+
+Encouraging women's and girls' participation in AI, software engineering, cybersecurity, scientific research and technology leadership.
+
+Supporting mentorship, practical training, research participation and opportunities for women developers, researchers and educators.
+
+Promoting the preservation and responsible use of African languages, cultural heritage and community knowledge.
+
+Encouraging collaboration with universities, research institutions, women-in-STEM organizations and African technology communities.
+
+Measuring participation and impact through appropriate indicators, such as training participation, mentorship opportunities, research contributions and leadership representation.
+
+These commitments are project objectives. They must not be presented as completed programmes or achieved impact until evidence supports those claims.
+
 ## 2. Verified repository baseline
 
 A read-only inspection of the repository's `main` branch on 19 December 2026 confirmed the README describes:
