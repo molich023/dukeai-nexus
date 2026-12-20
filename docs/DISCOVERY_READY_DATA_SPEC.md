@@ -225,27 +225,31 @@ The following is the initial reference structure.
     "replication_record_ids": []
   },
 
-  "permissions": {
-    "local_access": "unverified",
-    "local_processing": "unverified",
-    "redistribution": "unverified",
-    "modification_translation": "unverified",
-    "commercial_use": "unverified",
-    "model_training": "unverified",
-    "rights_evidence_reference": null,
-    "review_notes": null
-  },
 
-  "quality": {
-    "classification": "context_insufficient",
-    "review_status": "pending",
-    "missing_required_fields": [],
-    "validation_errors": [],
-    "reviewer": null,
-    "review_date": null
-  }
+
+  ```json
+"permissions": {
+  "local_access": "UNVERIFIED",
+  "local_processing": "UNVERIFIED",
+  "redistribution": "UNVERIFIED",
+  "modification_translation": "UNVERIFIED",
+  "commercial_use": "UNVERIFIED",
+  "model_training": "UNVERIFIED",
+  "rights_evidence_reference": null,
+  "review_notes": null
+},
+
+"quality": {
+  "classification": "context_insufficient",
+  "review_status": "pending",
+  "missing_required_fields": [],
+  "validation_errors": [],
+  "reviewer": null,
+  "review_date": null
+}
 }
 ```
+  
 
 **Important:** This is a reference example, not a claim that the full schema or validator already exists in the repository.
 
@@ -307,6 +311,60 @@ The record cannot support the intended scientific interpretation or training use
 The record is awaiting scientific, provenance or rights assessment.
 
 These labels do not establish that a scientific conclusion is correct.
+
+5.4 Record and review status definitions
+
+The following initial values are proposed for consistent status handling.
+
+Identity record status
+
+draft — Record is being prepared.
+
+under_review — Record is awaiting review.
+
+accepted — Record passed the applicable admission review.
+
+rejected — Record failed the admission review.
+
+synthetic_test — Fictional record created exclusively for software testing.
+
+Experimental verification status
+
+not_applicable — No physical experiment applies to this record.
+
+not_verified — An experiment is recorded but independent verification has not been established.
+
+independently_verified — Independent verification has been documented.
+
+synthetic_only — The example represents fictional experimental data and is not a real experiment.
+
+Quality review status
+
+pending — Awaiting review.
+
+synthetic_test — Synthetic test fixture, not a real scientific submission.
+
+reviewed — Review has been completed.
+
+approved — Approved for the explicitly stated intended use.
+
+rejected — Not approved for the intended use.
+
+These status fields have different purposes and must not be treated as interchangeable.
+
+In particular, synthetic_test does not mean that an actual physical experiment occurred.
+
+The existing evidence quality classifications remain:
+
+discovery_ready
+
+partial_context
+
+context_insufficient
+
+under_review
+
+Scientific quality status must never override data-use restrictions.
 
 ## 6. Recording physical conditions
 
@@ -402,24 +460,31 @@ Where raw data can legally be retained, preserve it and link processed measureme
 
 One of the most important requirements is the ability to compare what a model predicts with what an actual experiment measures.
 
-Example:
+Use one canonical nested comparison structure:
 
-```json
 {
-  "relationship_id": "REL-0001",
+  "schema_version": "0.1",
+  "relationship_id": "DAN-REL-0001",
   "relationship_type": "prediction_vs_experiment",
   "prediction_record_id": "DAN-COMP-0001",
   "experimental_record_id": "DAN-EXP-0001",
-  "comparison_property": "example_property",
-  "predicted_value": 10.5,
-  "measured_value": 9.8,
-  "unit": "eV",
-  "comparison_status": "requires_review",
-  "analysis_reference": null
+  "comparison": {
+    "property": "example_property",
+    "predicted_value": 10.5,
+    "measured_value": 9.8,
+    "unit": "eV",
+    "absolute_difference": 0.7,
+    "comparison_status": "requires_review"
+  },
+  "analysis_reference": null,
+  "limitations": []
 }
-```
 
-This example is illustrative only and does not represent a real physical result.
+This structure keeps the relationship metadata separate from both original evidence records.
+
+The comparison must not overwrite the original prediction or experimental measurement.
+
+it does not represent a real physical result.
 
 The comparison engine must eventually account for:
 
@@ -487,20 +552,59 @@ Keep these permissions independent:
 | commercial_use | Permission for commercial use |
 | model_training | Permission to use it for model training |
 
-Rights states:
+Canonical rights-state representation
 
-- `VERIFIED`
-- `UNVERIFIED`
-- `RESTRICTED`
-- `PROHIBITED`
+The system must use the following exact uppercase values for every permission:
 
-The implementation must define a canonical representation for these values and validate them consistently.
+VERIFIED
 
-Unverified permission must not be interpreted as approval.
+UNVERIFIED
 
-The system must not ingest private, restricted or personal research records into a public dataset without appropriate authorization.
+RESTRICTED
 
-## 11. Proposed C++ implementation interfaces
+PROHIBITED
+
+These values must be case-sensitive and consistently validated.
+
+State
+
+Meaning
+
+Default handling
+
+VERIFIED
+
+Evidence supports the specific permission
+
+Permit only that verified use
+
+UNVERIFIED
+
+Permission has not been established
+
+Do not authorize the use
+
+RESTRICTED
+
+Permission exists only under documented conditions
+
+Enforce the applicable restrictions
+
+PROHIBITED
+
+The use is expressly disallowed
+
+Reject the use
+
+Each permission must be assessed independently.
+
+For example, permission for local access does not automatically grant permission for model training, commercial use, translation or redistribution.
+
+A VERIFIED value must be supported by an identifiable rights-evidence reference. The system must not automatically assign verified rights merely because a document is publicly accessible or was downloaded successfully.
+
+The validator must reject unsupported rights-state values and must not silently convert lowercase values into uppercase values.
+
++ implementation interfaces
 
 The following are proposed interfaces. They are not existing repository APIs and must be reconciled with the actual codebase before implementation.
 
@@ -699,42 +803,24 @@ Milestone 1 and the initial Evidence Intelligence implementation will be conside
 ## 16. Relationship to OWASP SAMM
 
 The implementation must follow the project's planned OWASP SAMM v2 adoption.
+Implementation
 
-Relevant practices include:
+Secure Build
 
-**Governance**
-- Policy & Compliance
-- Education & Guidance
-- Strategy & Metrics
+Secure Deployment
 
-**Design**
-- Threat Assessment
-- Security Requirements
-- Secure Architecture
+Defect Management
 
-**Implementation**
-- Secure Build
-- Defect Management
+The complete five-function mapping must remain consistent with the Architecture Blueprint.
 
-**Verification**
-- Requirements-driven Testing
-- Security Testing
-- Architecture Assessment
+## Final principle
 
-**Operations**
-- Environment Management
-- Incident Management
-- Operational Management
+DukeAI-Nexus must preserve more than the final answer.
 
-Particular attention must be given to malicious or malformed scientific files, oversized inputs, unsafe parsers, data poisoning, provenance tampering, dependency integrity and model artefact security.
 
-This is an implementation objective, not a claim of SAMM certification.
+t must preserve the conditions under which the answer was obtained, the meecertificat
 
-## 17. Final principle
-
-DukeAI Nexus must preserve more than the final answer.
-
-It must preserve the conditions under which the answer was obtained, the method used, the evidence supporting it, the failures encountered, the uncertainty remaining and the boundaries of what can legitimately be concluded.
+ evidence supporting it, the failures encountered, the uncertainty remaining and the boundaries of what can legitimately be concluded.
 
 **Our goal is not to train an AI that merely memorizes scientific recipes. Our goal is to develop an evidence-grounded intelligence system that can investigate conditions, compare outcomes, recognize uncertainty, evaluate constraints and learn responsibly from both success and failure.**
 
