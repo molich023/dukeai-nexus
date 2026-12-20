@@ -175,12 +175,12 @@ The examples test whether the system can preserve context, conditions, provenanc
   },
 
   "permissions": {
-    "local_access": "verified",
-    "local_processing": "verified",
-    "redistribution": "verified",
-    "modification_translation": "verified",
-    "commercial_use": "verified",
-    "model_training": "verified",
+    "local_access": "VERIFIED",
+    "local_processing": "VERIFIED",
+    "redistribution": "VERIFIED",
+    "modification_translation": "VERIFIED",
+    "commercial_use": "VERIFIED",
+    "model_training": "VERIFIED"
     "rights_evidence_reference": "project_created_synthetic_fixture"
   },
 
@@ -337,12 +337,12 @@ A successful result does not automatically mean the experiment is reproducible.
   },
 
   "permissions": {
-    "local_access": "verified",
-    "local_processing": "verified",
-    "redistribution": "verified",
-    "modification_translation": "verified",
-    "commercial_use": "verified",
-    "model_training": "verified",
+    "local_access": "VERIFIED",
+    "local_processing": "VERIFIED",
+    "redistribution": "VERIFIED",
+    "modification_translation": "VERIFIED",
+    "commercial_use": "VERIFIED",
+    "model_training": "VERIFIED"
     "rights_evidence_reference": "project_created_synthetic_fixture"
   },
 
@@ -513,12 +513,12 @@ A successful result does not automatically mean the experiment is reproducible.
   },
 
   "permissions": {
-    "local_access": "verified",
-    "local_processing": "verified",
-    "redistribution": "verified",
-    "modification_translation": "verified",
-    "commercial_use": "verified",
-    "model_training": "verified",
+    "local_access": "VERIFIED",
+    "local_processing": "VERIFIED",
+    "redistribution": "VERIFIED",
+    "modification_translation": "VERIFIED",
+    "commercial_use": "VERIFIED",
+    "model_training": "VERIFIED"
     "rights_evidence_reference": "project_created_synthetic_fixture"
   },
 
@@ -661,27 +661,30 @@ These records must remain separate, with an explicit relationship between them.
       "DAN-EXP-SYN-005"
     ],
     "related_failure_ids": [],
-    "replication_record_ids": []
+{
+  "schema_version": "0.1",
+  "relationship_id": "DAN-REL-SYN-004",
+  "relationship_type": "prediction_vs_experiment",
+  "prediction_record_id": "DAN-COMP-SYN-004",
+  "experimental_record_id": "DAN-EXP-SYN-005",
+  "comparison": {
+    "property": "example_property",
+    "predicted_value": 10.5,
+    "measured_value": 9.8,
+    "unit": "arbitrary_units",
+    "absolute_difference": 0.7,
+    "comparison_status": "requires_review"
   },
-
-  "permissions": {
-    "local_access": "verified",
-    "local_processing": "verified",
-    "redistribution": "verified",
-    "modification_translation": "verified",
-    "commercial_use": "verified",
-    "model_training": "verified",
-    "rights_evidence_reference": "project_created_synthetic_fixture"
-  },
-
-  "quality": {
-    "classification": "partial_context",
-    "review_status": "synthetic_test",
-    "missing_required_fields": [],
-    "validation_errors": []
-  }
+  "analysis_reference": null,
+  "limitations": [
+    "Synthetic values only",
+    "No independent replication",
+    "Prediction uncertainty not characterized"
+  ]
 }
-```
+
+The structure must match the comparison example in the Discovery-Ready Data Specification.
+
 
 ### Record D2 — Experimental observation
 
@@ -807,12 +810,12 @@ These records must remain separate, with an explicit relationship between them.
   },
 
   "permissions": {
-    "local_access": "verified",
-    "local_processing": "verified",
-    "redistribution": "verified",
-    "modification_translation": "verified",
-    "commercial_use": "verified",
-    "model_training": "verified",
+    "local_access": "VERIFIED",
+    "local_processing": "VERIFIED",
+    "redistribution": "VERIFIED",
+    "modification_translation": "VERIFIED",
+    "commercial_use": "VERIFIED",
+    "model_training": "VERIFIED"
     "rights_evidence_reference": "project_created_synthetic_fixture"
   },
 
@@ -891,6 +894,60 @@ The relationship should be represented independently so that neither original re
 | Oversized JSON | Reject safely |
 | Invalid relationship reference | Reject or flag unresolved reference |
 
+Proposed Automated Validation Matrix, with these cases:
+
+Test
+
+Expected behaviour
+
+Uppercase VERIFIED rights state
+
+Accept when supported by rights evidence
+
+Lowercase verified rights state
+
+Reject as non-canonical
+
+Unknown rights state
+
+Reject
+
+UNVERIFIED model-training permission
+
+Do not authorize training
+
+RESTRICTED redistribution permission
+
+Enforce restrictions
+
+PROHIBITED model-training permission
+
+Reject training
+
+synthetic_test record status
+
+Accept as a synthetic fixture
+
+synthetic_only experimental status
+
+Never treat as real experimental evidence
+
+Unknown record status
+
+Reject
+
+Unknown verification status
+
+Reject
+
+Nested comparison structure
+
+Accept
+
+Legacy flat comparison structure
+
+Reject or flag as incompatible with schema version 0.1
+
 ## 7. Recommended C++ test fixtures
 
 Suggested future directory structure:
@@ -942,5 +999,37 @@ This document is accepted as an initial test-fixture specification when:
 - The examples can guide implementation of automated C++ validation tests.
 
 ---
+All evidence examples in this document must conform to DISCOVERY_READY_DATA_SPEC.md. Rights states, evidence classifications, record statuses, verification statuses and relationship structures must use the canonical definitions in that specification. Changes to these definitions require a schema-version review and corresponding test updates.
+
+FINAL DOCUMENTATION ACCEPTANCE CHECKLIST
+
+Before approving the three documents for implementation:
+
+Architecture Blueprint includes the formal mission and vision.
+
+Women's empowerment is expressed as a measurable project commitment.
+
+All three documents use uppercase canonical rights states.
+
+Every synthetic example is clearly identified as fictional.
+
+Record, review and experimental verification statuses are defined.
+
+Comparison records use one consistent nested structure.
+
+All 15 OWASP SAMM v2 practices are represented.
+
+JSON examples parse successfully.
+
+No proposed functionality is described as already implemented.
+
+Existing DATA_GOVERNANCE.md remains authoritative for data permissions.
+
+Existing C++ implementation and test compatibility are checked before coding.
+
+Release decision: Documentation version 0.2 remains proposed until the changes are applied, reviewed and signed off.
+
+Engineering rule: No source-code implementation should begin until the schema, status definitions, rights model and acceptance criteria have been agreed upon.
+
 
 **End of document — DukeAI Nexus Evidence Schema Examples v0.1**
