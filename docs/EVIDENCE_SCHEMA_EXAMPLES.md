@@ -153,9 +153,12 @@ The examples test whether the system can preserve context, conditions, provenanc
     ]
   },
 
-  "computational": {
-    "performed": false
-  },
+  
+"computational": {
+  "performed": false,
+  "convergence_status": "not_applicable"
+},
+
 
   "experimental": {
     "performed": true,
@@ -315,9 +318,12 @@ A successful result does not automatically mean the experiment is reproducible.
     ]
   },
 
-  "computational": {
-    "performed": false
-  },
+  
+"computational": {
+  "performed": false,
+  "convergence_status": "not_applicable"
+},
+
 
   "experimental": {
     "performed": true,
@@ -493,9 +499,12 @@ A successful result does not automatically mean the experiment is reproducible.
     ]
   },
 
-  "computational": {
-    "performed": false
-  },
+  
+"computational": {
+  "performed": false,
+  "convergence_status": "not_applicable"
+},
+
 
   "experimental": {
     "performed": true,
@@ -783,9 +792,11 @@ These records must remain separate, with an explicit relationship between them.
     ]
   },
 
-  "computational": {
-    "performed": false
-  },
+  
+"computational": {
+  "performed": false,
+  "convergence_status": "not_applicable"
+},
 
   "experimental": {
     "performed": true,
