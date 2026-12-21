@@ -532,6 +532,31 @@ The following values are permitted:
 
 The comparison status is an assessment of the relationship between two records, not an alteration of either record's original evidence classification.
 
+### Computational convergence status definitions
+
+Every computational evidence record must include a `convergence_status` value describing the convergence state of the calculation.
+
+The following values are permitted:
+
+- `not_applicable` — No computational calculation was performed.
+- `not_run` — A calculation was performed, but convergence assessment was not attempted or completed.
+- `converged` — The calculation met its documented convergence criteria.
+- `not_converged` — The calculation did not meet its documented convergence criteria.
+- `failed` — The computational process terminated unsuccessfully or encountered a documented execution failure.
+- `unknown` — The convergence state cannot be established from the available records.
+
+**Validation rules:**
+
+1. A record with `computational.performed: false` must use `not_applicable`.
+2. A record with `computational.performed: true` must not use `not_applicable`.
+3. `converged` must be supported by recorded convergence criteria and available calculation diagnostics.
+4. `not_converged` must preserve relevant convergence diagnostics where available.
+5. `failed` must not be interpreted as a scientifically established negative result.
+6. `unknown` must not be silently interpreted as `converged`.
+7. The validator must reject unsupported convergence-status values.
+
+Convergence is a computational quality indicator. It does not independently establish physical accuracy or experimental validity.
+
 ## 9. Physical constraints and scientific boundaries
 
 The evidence schema must support future integration with a C++ `PhysicalConstraintEngine`.
