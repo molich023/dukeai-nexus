@@ -1,45 +1,4 @@
 # DukeAI Nexus Architecture
-Version consistency
-
-Update the document header:
-
-Version: 0.2 (proposed)
-
-Status: Design blueprint; not yet implemented
-
-Do not change the existing architecture or claim that any proposed intelligence layer, scientific model, DFT integration or laboratory capability has already been implemented.
-
-Retain the existing mission, vision, women's empowerment commitments and complete OWASP SAMM v2 practice list.
-
-Final versioning rule
-
-The three documents must use the following coordinated versions:
-
-Document
-
-Version
-
-ARCHITECTURE_BLUEPRINT.md
-
-0.2
-
-DISCOVERY_READY_DATA_SPEC.md
-
-0.2
-
-EVIDENCE_SCHEMA_EXAMPLES.md
-
-0.2
-
-Evidence JSON schema_version
-
-0.2
-
-The documentation remains proposed until final read-only validation and explicit specification sign-off.
-
-No C++ implementation, source-code changes, GitHub commits, pushes, branches or deployments are authorized by this correction.
-
-Next acceptance gate: Fetch all three updated documents, parse every JSON example, verify all enumerations and permissions, confirm version consistency and then issue the formal documentation sign-off decision.
 
 ## 1. Overview
 
