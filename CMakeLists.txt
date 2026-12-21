@@ -21,6 +21,7 @@ add_library(dukeai_energy
     src/documents/document_ingestion.cpp
     src/metadata/document_metadata.cpp
     src/metadata/document_metadata_loader.cpp
+    src/security/approved_root.cpp
 )
 
 target_include_directories(dukeai_energy
@@ -78,6 +79,16 @@ target_link_libraries(
     PRIVATE dukeai_energy
 )
 
+# Approved root security test
+add_executable(
+    dukeai_approved_root_tests
+    tests/test_approved_root.cpp
+)
+target_link_libraries(
+    dukeai_approved_root_tests
+    PRIVATE dukeai_energy
+)
+
 # Register tests
 enable_testing()
 
@@ -117,6 +128,12 @@ add_test(
 add_test(
     NAME document_metadata_loader_test
     COMMAND dukeai_document_metadata_loader_tests
+)
+
+# Approved root path validation
+add_test(
+    NAME approved_root_test
+    COMMAND dukeai_approved_root_tests
 )
 
 # Standalone document ingestion and retrieval demonstration
