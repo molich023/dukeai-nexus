@@ -19,8 +19,8 @@ add_library(dukeai_energy
     src/retrieval/retriever.cpp
     src/documents/document_loader.cpp
     src/documents/document_ingestion.cpp
-    src/metadata/document_metadata.cpp
-    src/metadata/document_metadata_loader.cpp
+    src/metadata/document_metadata_loader.csrc/security/approved_root.cpp
+    src/metadata/documedocument_metadata.cpp
 )
 
 target_include_directories(dukeai_energy
@@ -77,8 +77,21 @@ target_link_libraries(
     dukeai_document_metadata_loader_tests
     PRIVATE dukeai_energy
 )
+add_executable(
+    dukeai_approved_root_tests
+    tests/test_approved_root.cpp
+)
 
-# Register tests
+target_link_libraries(
+    dukeai_approved_root_tests
+    PRIVATE dukeai_energy
+)
+# Register rgy
+)
+add_test(
+    NAME approved_root_test
+    COMMAND dukeai_approved_root_tests
+)
 enable_testing()
 
 add_test(
