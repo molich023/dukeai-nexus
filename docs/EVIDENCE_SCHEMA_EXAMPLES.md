@@ -1,42 +1,10 @@
 # DukeAI Nexus — Evidence Schema Examples
 
 **File:** `docs/EVIDENCE_SCHEMA_EXAMPLES.md`  
-A. Version consistency
+**Version:** 0.2 (proposed)  
+**Status:** Proposed test fixtures — pending final specification approval
 
-Update the document header:
-
-Version: 0.2
-
-Status: Proposed test fixtures — pending final specification approval
-
-Change every occurrence of:
-
-"schema_version": "0.1"
-
-to:
-
-"schema_version": "0.2"
-
-This applies to all five evidence records and the separate comparison relationship record.
-
-Update the final document reference from version 0.1 to version 0.2.
-
-B. Comparison status
-
-Keep the existing example:
-
-"comparison_status": "requires_review"
-
-It is now formally defined in Section 8.1 of DISCOVERY_READY_DATA_SPEC.md.
-
-Do not change its meaning or automatically mark the comparison as comparable.
-
-C. Synthetic evidence clarification
-
-Retain the existing synthetic-data warning.
-
-All examples must remain clearly identified as fictional project-created fixtures. Their VERIFIED permissions apply only to those project-created synthetic examples and must not be copied automatically to external research material.
-**Purpose:** Demonstrate discovery-ready evidence records before C++ implementation.
+---
 
 > IMPORTANT: Every numerical value, sample, experiment, observation and prediction in this document is fictional. These examples are for software development and schema validation only. They are not scientific findings or experimentally verified results.
 
@@ -64,7 +32,7 @@ The examples test whether the system can preserve context, conditions, provenanc
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "record_id": "DAN-EXP-SYN-001",
 
   "identity": {
@@ -249,7 +217,7 @@ A successful result does not automatically mean the experiment is reproducible.
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "record_id": "DAN-EXP-SYN-002",
 
   "identity": {
@@ -409,7 +377,7 @@ A successful result does not automatically mean the experiment is reproducible.
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "record_id": "DAN-EXP-SYN-003",
 
   "identity": {
@@ -590,7 +558,7 @@ These records must remain separate, with an explicit relationship between them.
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "record_id": "DAN-COMP-SYN-004",
 
   "identity": {
@@ -722,7 +690,7 @@ These records must remain separate, with an explicit relationship between them.
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "record_id": "DAN-EXP-SYN-005",
 
   "identity": {
@@ -868,7 +836,7 @@ The relationship should be represented independently so that neither original re
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "relationship_id": "DAN-REL-SYN-004",
 
   "relationship_type": "prediction_vs_experiment",
@@ -938,7 +906,7 @@ The relationship should be represented independently so that neither original re
 | Unknown record status | Reject |
 | Unknown verification status | Reject |
 | Nested comparison structure | Accept |
-| Legacy flat comparison structure | Reject or flag as incompatible with schema version 0.1 |
+| Legacy flat comparison structure | Reject or flag as incompatible with schema version 0.2 |
 
 ## 7. Recommended C++ test fixtures
 
@@ -1016,4 +984,4 @@ Before approving the three documents for implementation:
 
 ---
 
-**End of document — DukeAI Nexus Evidence Schema Examples v0.1**
+**End of document — DukeAI Nexus Evidence Schema Examples v0.2**
