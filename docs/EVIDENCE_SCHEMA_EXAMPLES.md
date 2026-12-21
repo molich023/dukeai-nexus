@@ -1,8 +1,41 @@
 # DukeAI Nexus — Evidence Schema Examples
 
 **File:** `docs/EVIDENCE_SCHEMA_EXAMPLES.md`  
-**Version:** 0.1  
-**Status:** Proposed test fixtures  
+A. Version consistency
+
+Update the document header:
+
+Version: 0.2
+
+Status: Proposed test fixtures — pending final specification approval
+
+Change every occurrence of:
+
+"schema_version": "0.1"
+
+to:
+
+"schema_version": "0.2"
+
+This applies to all five evidence records and the separate comparison relationship record.
+
+Update the final document reference from version 0.1 to version 0.2.
+
+B. Comparison status
+
+Keep the existing example:
+
+"comparison_status": "requires_review"
+
+It is now formally defined in Section 8.1 of DISCOVERY_READY_DATA_SPEC.md.
+
+Do not change its meaning or automatically mark the comparison as comparable.
+
+C. Synthetic evidence clarification
+
+Retain the existing synthetic-data warning.
+
+All examples must remain clearly identified as fictional project-created fixtures. Their VERIFIED permissions apply only to those project-created synthetic examples and must not be copied automatically to external research material.
 **Purpose:** Demonstrate discovery-ready evidence records before C++ implementation.
 
 > IMPORTANT: Every numerical value, sample, experiment, observation and prediction in this document is fictional. These examples are for software development and schema validation only. They are not scientific findings or experimentally verified results.
