@@ -1,7 +1,17 @@
 # DukeAI Nexus — Discovery-Ready Data Specification
 
 **Document:** `DISCOVERY_READY_DATA_SPEC.md`  
-**Specification version:** 0.1  
+**Specification version:** Update the specification header:
+
+Specification version: 0.2
+
+Status: Proposed — pending final review and approval
+
+Update the schema version in the Section 4 JSON example from 0.1 to 0.2.
+
+Update the comparison example's schema_version from 0.1 to 0.2.
+
+Update the document's final version reference to 0.2.
 **Status:** Proposed — pending implementation and review  
 **Project:** DukeAI Nexus  
 **Core language:** C++17  
@@ -385,7 +395,37 @@ A measured zero must be represented as a numeric zero with an appropriate measur
 
 Do not convert missing temperature into zero degrees.
 
-### 6.2 Equipment and instruments
+6.2 Condition value status definitions
+
+Every recorded physical condition must include a status that explains how its value was obtained or why it is unavailable.
+
+The following values are permitted:
+
+measured — Value obtained through an actual measurement using an identified method or instrument.
+
+assumed — Value adopted as an assumption rather than directly measured.
+
+unknown — Value is unavailable or has not been established.
+
+not_applicable — The condition does not apply to the particular evidence record.
+
+Validation rules:
+
+A measured value must contain a valid numeric or appropriately typed measurement and its unit where applicable.
+
+An assumed value must be identified as an assumption in the record context or notes.
+
+An unknown value must not be silently replaced with zero or an estimated value.
+
+A not_applicable value must not be interpreted as a missing measurement.
+
+The validator must reject unsupported status values.
+
+Where a value is estimated rather than measured, the estimation method and uncertainty should be documented. It must not be labelled measured.
+
+These statuses describe the origin or availability of a condition value. They must not be confused with evidence quality or experimental verification status.
+
+### 6.3 Equipment and instruments
 
 Where available, capture:
 
@@ -482,6 +522,44 @@ The comparison engine must eventually account for:
 - Experimental repeatability.
 
 A difference between predicted and measured values must not automatically be classified as model failure. The reason must be investigated.
+
+8.1 Comparison status definitions
+
+Every prediction-to-experiment comparison must include a comparison_status field.
+
+The following values are permitted:
+
+not_evaluated — A relationship exists, but comparison has not yet been performed.
+
+requires_review — A comparison has been attempted, but scientific interpretation or validation remains outstanding.
+
+comparable — The values have been assessed under sufficiently compatible conditions, units and methodological assumptions for the stated comparison.
+
+not_comparable — The values cannot validly be compared because of incompatible units, conditions, samples, methods or other documented limitations.
+
+inconclusive — A comparison was performed, but available evidence or uncertainty does not support a clear interpretation.
+
+Validation rules:
+
+The comparison must preserve the original prediction and experimental measurement.
+
+Units must be compatible or converted using a documented method.
+
+Relevant differences in experimental and computational conditions must be recorded.
+
+Measurement and prediction uncertainty must be considered where available.
+
+A numerical difference alone must not automatically establish model failure.
+
+comparable does not mean that the prediction is scientifically correct.
+
+not_comparable must include an explanation of the incompatibility.
+
+inconclusive must identify the evidence limitations preventing a stronger conclusion.
+
+Unsupported comparison status values must be rejected.
+
+The comparison status is an assessment of the relationship between two records, not an alteration of either record's original evidence classificationE
 
 ## 9. Physical constraints and scientific boundaries
 
