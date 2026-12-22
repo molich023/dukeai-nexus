@@ -1,45 +1,33 @@
 
-#include "dukeai/document_ingestion.hpp"
+#pragma once
 
-#include <filesystem>
+#include "dukeai/approved_root.hpp"
+#include "dukeai/document_loader.hpp"
+#include "dukeai/document_metadata_loader.hpp"
+#include "dukeai/retriever.hpp"
+
+#include <string>
 
 namespace dukeai {
 
-DocumentIngestion::DocumentIngestion(
-    const DocumentLoader& document_loader,
-    const DocumentMetadataLoader& metadata_loader,
-    const ApprovedRoot& approved_root)
-    : document_loader_(document_loader),
-      metadata_loader_(metadata_loader),
-      approved_root_(approved_root) {}
+class DocumentIngestion {
+public:
+    // All three dependencies must outlive this coordinator.
+    DocumentIngestion(
+        const DocumentLoader& document_loader,
+        const DocumentMetadataLoader& metadata_loader,
+        const ApprovedRoot& approved_root);
 
-void DocumentIngestion::ingest(
-    const std::string& text_file,
-    const std::string& metadata_file,
-    Retriever& retriever) const {
+    // Both paths must resolve to regular files inside the approved root.
+    void ingest(
+        const std::string& text_file,
+        const std::string& metadata_file,
+        Retriever& retriever) const;
 
-    // Validate both paths before opening either file.
-    const std::filesystem::path safe_text_path =
-        approved_root_.resolve_regular_file(text_file);
-
-    const std::filesystem::path safe_metadata_path =
-        approved_root_.resolve_regular_file(metadata_file);
-
-    // Load metadata after both paths have passed validation.
-    const DocumentMetadata metadata =
-        metadata_loader_.load_json_file(
-            safe_metadata_path.string());
-
-    // Load document through its validated canonical path.
-    const LoadedDocument document =
-        document_loader_.load_text_file(
-            safe_text_path.string(),
-            metadata.source_id,
-            metadata.title,
-            metadata.language);
-
-    // Validate metadata against the document and index it.
-    retriever.add_document(document, metadata);
-}
+private:
+    const DocumentLoader& document_loader_;
+    const DocumentMetadataLoader& metadata_loader_;
+    const ApprovedRoot& approved_root_;
+};
 
 } // namespace dukeai
