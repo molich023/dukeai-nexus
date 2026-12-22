@@ -15,8 +15,14 @@ struct DemoQuery {
 
 int main(int argc, char* argv[]) {
     try {
-        const std::filesystem::path data_dir =
+        const std::filesystem::path requested_data_dir =
             argc > 1 ? argv[1] : "data/demo";
+
+        // Resolve the approved directory before using its files.
+        const std::filesystem::path data_dir =
+            std::filesystem::canonical(requested_data_dir);
+
+        dukeai::ApprovedRoot approved_root(data_dir);
 
         dukeai::EnergyRanker ranker;
         dukeai::Retriever retriever(ranker);
@@ -26,8 +32,8 @@ int main(int argc, char* argv[]) {
 
         dukeai::DocumentIngestion ingestion(
             document_loader,
-            metadata_loader
-        );
+            metadata_loader,
+            approved_root);
 
         const auto english_text = data_dir / "english_water.txt";
         const auto english_metadata = data_dir / "english_water.json";
@@ -37,14 +43,12 @@ int main(int argc, char* argv[]) {
         ingestion.ingest(
             english_text.string(),
             english_metadata.string(),
-            retriever
-        );
+            retriever);
 
         ingestion.ingest(
             swahili_text.string(),
             swahili_metadata.string(),
-            retriever
-        );
+            retriever);
 
         std::cout << "DukeAI Nexus — Retrieval Demonstration\n";
         std::cout << "======================================\n";
