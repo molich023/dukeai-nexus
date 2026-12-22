@@ -89,10 +89,12 @@ void test_successful_ingestion(
     dukeai::Retriever retriever(ranker);
     dukeai::DocumentLoader document_loader;
     dukeai::DocumentMetadataLoader metadata_loader;
+    dukeai::ApprovedRoot approved_root(directory.path());
 
     dukeai::DocumentIngestion ingestion(
         document_loader,
-        metadata_loader);
+        metadata_loader,
+        approved_root);
 
     ingestion.ingest(
         text_path.string(),
@@ -145,10 +147,12 @@ void test_malformed_metadata(
     dukeai::Retriever retriever(ranker);
     dukeai::DocumentLoader document_loader;
     dukeai::DocumentMetadataLoader metadata_loader;
+    dukeai::ApprovedRoot approved_root(directory.path());
 
     dukeai::DocumentIngestion ingestion(
         document_loader,
-        metadata_loader);
+        metadata_loader,
+        approved_root);
 
     bool rejected = false;
 
@@ -181,10 +185,12 @@ void test_missing_text_file(
     dukeai::Retriever retriever(ranker);
     dukeai::DocumentLoader document_loader;
     dukeai::DocumentMetadataLoader metadata_loader;
+    dukeai::ApprovedRoot approved_root(directory.path());
 
     dukeai::DocumentIngestion ingestion(
         document_loader,
-        metadata_loader);
+        metadata_loader,
+        approved_root);
 
     bool rejected = false;
 
@@ -221,10 +227,12 @@ void test_duplicate_ingestion(
     dukeai::Retriever retriever(ranker);
     dukeai::DocumentLoader document_loader;
     dukeai::DocumentMetadataLoader metadata_loader;
+    dukeai::ApprovedRoot approved_root(directory.path());
 
     dukeai::DocumentIngestion ingestion(
         document_loader,
-        metadata_loader);
+        metadata_loader,
+        approved_root);
 
     ingestion.ingest(
         text_path.string(),
@@ -253,6 +261,109 @@ void test_duplicate_ingestion(
     std::cout << "PASS: duplicate ingestion rejection\n";
 }
 
+void test_external_text_file_rejected(
+    const TemporaryDirectory& directory) {
+
+    const auto text_path =
+        directory.path().parent_path()
+        / "dukeai_external_ingestion_text.txt";
+
+    const auto metadata_path =
+        directory.path() / "external_text_metadata.json";
+
+    write_file(
+        text_path,
+        "This document is outside the approved root.");
+
+    write_file(metadata_path, valid_metadata);
+
+    dukeai::EnergyRanker ranker;
+    dukeai::Retriever retriever(ranker);
+    dukeai::DocumentLoader document_loader;
+    dukeai::DocumentMetadataLoader metadata_loader;
+    dukeai::ApprovedRoot approved_root(directory.path());
+
+    dukeai::DocumentIngestion ingestion(
+        document_loader,
+        metadata_loader,
+        approved_root);
+
+    bool rejected = false;
+
+    try {
+        ingestion.ingest(
+            text_path.string(),
+            metadata_path.string(),
+            retriever);
+    } catch (const std::exception&) {
+        rejected = true;
+    }
+
+    check(
+        rejected,
+        "External text file must be rejected.");
+
+    check(
+        retriever.passage_count() == 0,
+        "External text rejection must not modify the index.");
+
+    std::error_code error;
+    std::filesystem::remove(text_path, error);
+
+    std::cout << "PASS: external text file rejection\n";
+}
+
+void test_external_metadata_file_rejected(
+    const TemporaryDirectory& directory) {
+
+    const auto text_path =
+        directory.path() / "external_metadata_content.txt";
+
+    const auto metadata_path =
+        directory.path().parent_path()
+        / "dukeai_external_ingestion_metadata.json";
+
+    write_file(
+        text_path,
+        "This document has metadata outside the approved root.");
+
+    write_file(metadata_path, valid_metadata);
+
+    dukeai::EnergyRanker ranker;
+    dukeai::Retriever retriever(ranker);
+    dukeai::DocumentLoader document_loader;
+    dukeai::DocumentMetadataLoader metadata_loader;
+    dukeai::ApprovedRoot approved_root(directory.path());
+
+    dukeai::DocumentIngestion ingestion(
+        document_loader,
+        metadata_loader,
+        approved_root);
+
+    bool rejected = false;
+
+    try {
+        ingestion.ingest(
+            text_path.string(),
+            metadata_path.string(),
+            retriever);
+    } catch (const std::exception&) {
+        rejected = true;
+    }
+
+    check(
+        rejected,
+        "External metadata file must be rejected.");
+
+    check(
+        retriever.passage_count() == 0,
+        "External metadata rejection must not modify the index.");
+
+    std::error_code error;
+    std::filesystem::remove(metadata_path, error);
+
+    std::cout << "PASS: external metadata file rejection\n";
+}
 } // namespace
 
 int main() {
@@ -263,6 +374,8 @@ int main() {
         test_malformed_metadata(directory);
         test_missing_text_file(directory);
         test_duplicate_ingestion(directory);
+        test_external_text_file_rejected(directory);
+        test_external_metadata_file_rejected(directory);
 
         std::cout << "PASS: all document ingestion tests ("
                   << checks << " checks)\n";
